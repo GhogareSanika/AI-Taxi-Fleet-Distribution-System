@@ -1,0 +1,98 @@
+{
+  "model_version": "rf-ncr-v1-30t-d8",
+  "algorithm": "RandomForestRegressor",
+  "hyperparameters": {
+    "n_estimators": 30,
+    "max_depth": 8,
+    "random_state": 42
+  },
+  "training_dataset": {
+    "source_file": "ncr_rides_final_event_dataset_2024.csv",
+    "raw_ride_records": 160609,
+    "aggregated_zone_hour_rows": 43585,
+    "train_rows": 34868,
+    "test_rows": 8717,
+    "date_min": "2024-01-01",
+    "date_max": "2024-12-30",
+    "unique_ncr_pickup_locations": 176
+  },
+  "evaluation_metrics_ncr_test_split": {
+    "mae": 1.5597,
+    "rmse": 2.1288,
+    "r2": 0.5157
+  },
+  "prediction_distribution_ncr_test": {
+    "min": 0.4023,
+    "p25": 1.5902,
+    "p40_medium_threshold": 3.1882,
+    "median": 3.8485,
+    "p75_high_threshold": 5.0742,
+    "max": 15.256,
+    "mean": 3.6835
+  },
+  "demand_thresholds": {
+    "low_max_exclusive": 3.1882,
+    "medium_min_inclusive": 3.1882,
+    "high_min_inclusive": 5.0742,
+    "basis": "40th and 75th percentiles of NCR test-split Random Forest predictions"
+  },
+  "feature_columns": [
+    "month",
+    "day",
+    "hour",
+    "day_of_week_num",
+    "is_weekend",
+    "is_peak_hour",
+    "hour_sin",
+    "hour_cos",
+    "zone_tier_num",
+    "event_code"
+  ],
+  "feature_importances": {
+    "month": 0.0518,
+    "day": 0.0582,
+    "hour": 0.5592,
+    "day_of_week_num": 0.0109,
+    "is_weekend": 0.0004,
+    "is_peak_hour": 0.0159,
+    "hour_sin": 0.1834,
+    "hour_cos": 0.0432,
+    "zone_tier_num": 0.0094,
+    "event_code": 0.0677
+  },
+  "tier_labels": [
+    "Tier1_Low",
+    "Tier2_MidLow",
+    "Tier3_Mid",
+    "Tier4_High",
+    "Tier5_Peak"
+  ],
+  "event_categories": [
+    "Normal Day",
+    "Wedding_Season",
+    "Monsoon",
+    "Navratri",
+    "Monsoon_Sales",
+    "Diwali",
+    "Festive_Sales",
+    "Eid-ul-Adha",
+    "Eid-ul-Fitr",
+    "Christmas",
+    "Dussehra",
+    "Republic Day",
+    "Gandhi Jayanti",
+    "New Year",
+    "Independence Day",
+    "Holi"
+  ],
+  "ncr_location_tier_counts": {
+    "Tier1_Low": 36,
+    "Tier2_MidLow": 35,
+    "Tier3_Mid": 35,
+    "Tier4_High": 35,
+    "Tier5_Peak": 35
+  },
+  "is_validated_on_pune": false,
+  "validation_disclaimer": "Model trained and evaluated exclusively on historical NCR 2024 ride data. Not validated on actual Pune ride records; Pune forecasts represent simulated pilot demonstration scenarios.",
+  "trained_at_utc": "2026-12-05T17:03:04.574756+00:00"
+}
